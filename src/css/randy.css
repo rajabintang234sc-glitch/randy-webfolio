@@ -1,0 +1,196 @@
+/* =====================================================================
+   RANDY'S WEBFOLIO — lapisan personalisasi.
+   CSS engine di file lain dipertahankan; edit tema dan responsivitas di sini.
+   ===================================================================== */
+:root {
+  --randy-red: #e8271c;
+  --randy-paper: #efefed;
+  --randy-black: #080808;
+  --randy-copy: #e5e5e1;
+}
+html { scroll-behavior: smooth; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+button { border-radius: 0; }
+:focus-visible { outline: 2px solid var(--randy-red); outline-offset: 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.native-site { display: none; }
+
+/* 01 / Pembuka desktop: mengisi konteks tanpa memindahkan figur/HUD sumber. */
+.randy-intro { position: absolute; inset: 0; z-index: 45; pointer-events: none; opacity: var(--intro-opacity, 1); transform: translateY(var(--intro-y, 0)); }
+.randy-intro__copy { position: absolute; left: calc(50% - 410px); top: 35%; width: 310px; }
+.randy-eyebrow { margin: 0 0 25px; font-family: var(--font-mono); font-size: 10px; line-height: 1.3; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+.randy-intro .randy-eyebrow { color: #999; }
+.randy-intro h1 { margin: 0 0 25px; font-size: clamp(40px, 3.5vw, 66px); line-height: .94; letter-spacing: -.055em; font-weight: 400; text-transform: uppercase; color: #f1f1ed; }
+[data-hero-title] > span, [data-lines] > span { display: block; }
+.randy-intro__description { max-width: 276px; margin: 0 0 25px; font-size: 13px; line-height: 1.55; letter-spacing: -.02em; color: #aaa; }
+.randy-cta { display: inline-flex; gap: 34px; min-height: 37px; align-items: center; justify-content: space-between; padding: 0 12px; border: 1px solid #d1d1cd; background: #d1d1cd; color: #111; font-size: 12px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; pointer-events: auto; transition: background .2s, color .2s, border-color .2s; }
+.randy-cta:hover { background: var(--randy-red); border-color: var(--randy-red); color: #fff; }
+.randy-textlink { display: flex; width: max-content; align-items: center; gap: 25px; margin-top: 18px; padding: 0; border: 0; background: none; color: #90908b; font: 10px/1.5 var(--font-mono); text-transform: uppercase; text-decoration: none; cursor: pointer; pointer-events: auto; }
+.randy-textlink:hover { color: #fff; }
+.randy-intro.is-exiting a, .randy-intro.is-exiting button { pointer-events: none; }
+.randy-intro__side { position: absolute; left: calc(50% + 225px); top: 48%; width: 158px; font-size: 10px; line-height: 1.4; letter-spacing: -.025em; text-transform: uppercase; color: #c5c5bf; }
+.randy-intro__side p { margin: 12px 0 0; }
+.randy-intro__side p span { color: #666; }
+.randy-cross { font-size: 17px; line-height: 1; color: #90908c; }
+.randy-intro__side .randy-intro__note { margin-top: 29px; max-width: 136px; color: #a2a29e; }
+.randy-intro__side .randy-intro__edition { margin-top: 52px; color: #555; }
+.randy-fallback-figure { position: absolute; left: 50%; top: 26%; transform: translateX(-50%); height: 48%; width: auto; max-width: none; z-index: 1; pointer-events: none; }
+html.has-scene .randy-fallback-figure { visibility: hidden; }
+
+/* 02 / Konteks NOMINA di scene putih; bukan data penghargaan atau proyek. */
+.randy-nomina { position: absolute; left: 6%; top: 35%; width: min(260px, 23vw); opacity: var(--nomina-opacity, 1); pointer-events: none; color: #343434; text-transform: none; }
+.randy-nomina .randy-eyebrow { margin-bottom: 28px; color: #777; line-height: 1.5; }
+.randy-nomina h2 { margin: 0 0 24px; font-weight: 400; font-size: clamp(28px, 2.7vw, 47px); line-height: .98; letter-spacing: -.05em; text-transform: uppercase; }
+.randy-nomina > p:not(.randy-eyebrow) { margin: 0; max-width: 235px; font-size: 13px; line-height: 1.6; letter-spacing: -.02em; }
+.randy-nomina__rule { display: block; width: 30px; height: 1px; background: #999; margin: 30px 0 17px; }
+.randy-nomina__rule + .randy-eyebrow { font-size: 9px; letter-spacing: -.02em; }
+.hud__awrow > p:last-child { white-space: nowrap; }
+.bar__mail { text-decoration: none; }
+
+/* 03 / Akses keyboard: bagian yang belum tampil tidak ikut urutan Tab. */
+.randy-intro.is-exiting { visibility: hidden; }
+.ftr:not(.is-open) a, .ftr:not(.is-open) button { visibility: hidden; }
+.ftr__bars a[aria-disabled="true"] { cursor: pointer; }
+
+/* 04 / Dialog kontak: tampil di atas semua layer canvas dan menahan fokus. */
+.contact-dialog { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 30px; border: 1px solid #484843; background: #111110; color: #e9e9e3; font-family: var(--font-main); overscroll-behavior: contain; box-shadow: 0 16px 80px #0006; }
+.contact-dialog::backdrop { background: #000c; backdrop-filter: blur(6px); }
+.contact-dialog__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 48px; font: 9px/1.3 var(--font-mono); color: #83837d; }
+.contact-dialog__top button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #44443e; background: none; color: #deded7; font-size: 15px; cursor: pointer; }
+.contact-dialog .randy-eyebrow { color: #e8271c; margin-bottom: 18px; }
+.contact-dialog h2 { margin: 0; max-width: 420px; font-size: clamp(36px, 5vw, 54px); line-height: .98; letter-spacing: -.045em; text-transform: uppercase; font-weight: 400; }
+.contact-dialog__description { margin: 20px 0 28px; max-width: 350px; color: #aaa99f; font-size: 14px; line-height: 1.5; }
+.contact-dialog__channels { border-top: 1px solid #3a3a34; }
+.contact-channel { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 59px; padding: 12px 0; border: 0; border-bottom: 1px solid #3a3a34; background: none; text-decoration: none; color: #e9e9e3; }
+.contact-channel__label { font-size: 19px; letter-spacing: -.03em; }
+.contact-channel__status { font: 9px/1.4 var(--font-mono); text-transform: uppercase; color: #77776e; }
+a.contact-channel:hover { color: var(--randy-red); }
+.contact-channel.is-unconfigured { color: #8c8c83; }
+.contact-dialog__notice { margin: 22px 0 0; padding: 12px; border-left: 2px solid var(--randy-red); background: #1c1c18; color: #a2a299; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.contact-dialog__notice[hidden] { display: none; }
+.contact-dialog__bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 25px; }
+.contact-dialog__copy { display: flex; justify-content: space-between; align-items: center; gap: 30px; min-height: 38px; padding: 8px 12px; border: 0; background: #deded6; color: #151513; font: 10px/1.3 var(--font-mono); text-transform: uppercase; cursor: pointer; }
+[data-copy-status] { max-width: 150px; color: #afafa5; font: 10px/1.4 var(--font-mono); }
+html.contact-open { scroll-behavior: auto; }
+html.contact-open, html.contact-open body { overflow: hidden !important; }
+
+/* 05 / Native mobile dan mode ringan: scroll normal, tanpa "desktop only". */
+html.is-compact { overflow-x: hidden; overflow-y: auto; }
+html.is-compact body { overflow: visible; background: var(--randy-black); }
+html.is-compact .desktop-site, html.is-compact .loader { display: none; }
+html.is-compact .native-site { display: block; }
+html.is-compact .grain { position: fixed; --grain-opacity: .055; animation: none; }
+.native-site { --native-edge: 22px; color: var(--randy-copy); }
+.native-site h1, .native-site h2 { font-weight: 400; text-transform: uppercase; letter-spacing: -.055em; }
+.native-site p { font-size: 14px; line-height: 1.55; }
+.native-site .randy-eyebrow { font-size: 10px; line-height: 1.3; }
+.native-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px; padding: 18px var(--native-edge); border-bottom: 1px solid #252523; }
+.native-brand { display: flex; gap: 12px; align-items: center; font-size: 13px; letter-spacing: -.035em; text-decoration: none; }
+.native-brand img { width: 23px; height: 23px; }
+.native-edition { font: 8px/1.4 var(--font-mono); letter-spacing: .03em; color: #77776f; text-align: right; }
+.native-hero { position: relative; min-height: 690px; min-height: max(690px, calc(100svh - 78px)); padding: 42px var(--native-edge) 79px; overflow: hidden; isolation: isolate; }
+.native-hero::before { content: ""; position: absolute; right: -7px; top: 115px; width: 44%; height: 58%; background: repeating-linear-gradient(105deg, #88888812 0 .5px, transparent .5px 5px); z-index: -1; }
+.native-hero > .randy-eyebrow { margin-bottom: 33px; color: #8f8f86; }
+.native-hero h1 { position: relative; z-index: 2; width: 100%; margin: 0 0 36px; font-size: clamp(44px, 12.6vw, 88px); line-height: .94; }
+.native-hero__body { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); align-items: start; gap: 2px; position: relative; }
+.native-hero__copy { position: relative; z-index: 2; padding-top: 12px; }
+.native-hero__copy > p { max-width: 230px; margin: 0 0 28px; font-size: 13px; line-height: 1.6; color: #aaa99f; letter-spacing: -.02em; }
+.native-hero__copy .randy-cta { gap: 26px; min-height: 43px; font-size: 11px; padding-inline: 13px; }
+.native-hero__copy .randy-textlink { gap: 8px; margin-top: 20px; font-size: 8px; line-height: 1.5; }
+.native-hero__figure { position: relative; margin: -28px -12px 0 0; padding: 0; align-self: start; }
+.native-hero__figure img { width: auto; height: clamp(305px, 87vw, 420px); max-width: none; margin: 0 auto; }
+.native-hero__figure figcaption { margin-top: 18px; text-align: center; color: #73736a; font: 8px/1.5 var(--font-mono); white-space: nowrap; }
+.native-hero__foot { position: absolute; bottom: 69px; left: var(--native-edge); right: var(--native-edge); display: flex; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1px solid #33332d; color: #78786f; font: 8px/1.4 var(--font-mono); }
+.native-journey, .native-nomina { padding: 45px var(--native-edge) 55px; background: var(--randy-paper); color: #252523; }
+.native-section-index { display: flex; justify-content: space-between; align-items: center; font: 9px/1.4 var(--font-mono); color: #707069; text-transform: uppercase; }
+.native-section-index > span:last-child { font-size: 18px; }
+.native-journey h2 { margin: 52px 0 28px; font-size: clamp(42px, 12.2vw, 80px); line-height: .95; }
+.native-journey > p, .native-nomina > p { max-width: 450px; margin: 0 0 20px; color: #63635d; font-size: 14px; line-height: 1.65; letter-spacing: -.01em; }
+.native-divider { margin-top: 38px; overflow: hidden; width: 100%; font: 11px/1 var(--font-mono); letter-spacing: 1.5px; color: #8e8e85; white-space: nowrap; }
+.native-nomina { border-top: 1px solid #c8c8bf; }
+.native-nomina h2 { max-width: 550px; margin: 45px 0 30px; font-size: clamp(44px, 11.8vw, 72px); line-height: .96; }
+.native-principles { list-style: none; padding: 0; margin: 39px 0 0; }
+.native-principles > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 24px 0; border-top: 1px solid #c8c8bf; }
+.native-principles .point-index { padding-top: 3px; color: #8b8b83; font: 9px/1.3 var(--font-mono); }
+.native-principles h3 { margin: 0 0 12px; font-weight: 400; font-size: 23px; line-height: 1; letter-spacing: -.035em; }
+.native-principles p { max-width: 430px; margin: 0; color: #6a6a62; font-size: 13px; line-height: 1.6; }
+.native-contact { position: relative; padding: 35px var(--native-edge) 88px; background: var(--randy-red); color: #090909; overflow: hidden; }
+.native-contact .randy-eyebrow { margin-bottom: 52px; color: #54110c; }
+.native-contact h2 { margin: 0 0 38px; font-size: clamp(64px, 19vw, 124px); line-height: .83; }
+.native-orbit { position: relative; height: 90px; margin: 0 calc(-1 * var(--native-edge)) 25px; }
+.native-orbit svg { display: block; width: 100%; height: 100%; fill: #0b0b0b; }
+.native-orbit > span { position: absolute; left: 17px; bottom: 9px; color: var(--randy-red); font: 8px/1.2 var(--font-mono); }
+.native-contact__cta { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 55px; padding: 13px 15px; border: 0; background: #10100e; color: #f0eeea; text-transform: uppercase; font-size: 16px; letter-spacing: -.02em; cursor: pointer; }
+.native-contact__cta:hover { background: #2d2d28; }
+.native-socials { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-block: 20px; border-bottom: 1px solid #0004; font-size: 12px; text-transform: uppercase; }
+.native-socials a { text-decoration: none; min-height: 27px; display: flex; align-items: center; }
+.native-socials a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.native-contact__note { margin: 38px 0 50px; max-width: 250px; font-size: 13px !important; line-height: 1.4 !important; }
+.native-contact__foot { display: flex; justify-content: space-between; gap: 12px; font: 8px/1.5 var(--font-mono); }
+.native-contact__foot a { text-decoration: none; }
+.native-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; min-height: 45px; padding: 5px 7px max(5px, env(safe-area-inset-bottom)); display: flex; gap: 15px; align-items: center; background: #3b3b38; color: #c9c9c0; }
+.native-bar a { display: inline-flex; align-items: center; min-height: 34px; font-size: 11px; text-decoration: none; letter-spacing: -.035em; }
+.native-bar button { margin-left: auto; min-height: 31px; padding: 5px 9px; border: 0; background: #efefea; color: #161614; font-size: 11px; letter-spacing: -.03em; cursor: pointer; }
+.native-site [id] { scroll-margin-top: 20px; }
+.noscript-note { position: fixed; inset: 0 0 auto; z-index: 100; margin: 0; padding: 15px; background: #e8271c; color: white; font-size: 13px; }
+
+/* 06 / Tablet/laptop: jaga jarak copy dan panel tanpa mengubah posisi model. */
+@media (min-width: 721px) and (max-width: 1320px) {
+  .randy-intro__copy { left: 35px; top: 32%; width: 280px; }
+  .randy-intro h1 { font-size: 43px; }
+  .randy-intro__description { max-width: 245px; font-size: 12px; }
+  .randy-intro__side { left: auto; right: 22px; top: 47%; width: 140px; }
+  .hud__panel { visibility: hidden; }
+  .randy-nomina { left: 4%; width: 24%; top: 33%; }
+}
+@media (min-width: 721px) and (max-height: 760px) {
+  .randy-intro__copy { top: 28%; }
+  .randy-intro .randy-eyebrow { margin-bottom: 17px; }
+  .randy-intro h1 { font-size: 42px; margin-bottom: 18px; }
+  .randy-intro__description { font-size: 12px; margin-bottom: 20px; }
+  .randy-intro__side { top: 48%; }
+  .hud__panel { opacity: .35; }
+}
+
+/* 07 / Mode ringan tetap nyaman dibaca pada monitor besar. */
+@media (min-width: 721px) {
+  html.is-compact .native-site { --native-edge: clamp(35px, 7vw, 135px); }
+  html.is-compact .native-header { min-height: 90px; }
+  html.is-compact .native-hero { min-height: 820px; padding-top: 75px; }
+  html.is-compact .native-hero h1 { max-width: 800px; font-size: clamp(72px, 8vw, 128px); }
+  html.is-compact .native-hero__body { grid-template-columns: 1fr 1fr; max-width: 1000px; gap: 70px; }
+  html.is-compact .native-hero__copy > p { max-width: 350px; font-size: 17px; }
+  html.is-compact .native-hero__figure { position: absolute; left: min(53vw, 780px); top: -180px; }
+  html.is-compact .native-hero__figure img { height: 500px; }
+  html.is-compact .native-journey, html.is-compact .native-nomina { padding-block: 75px; }
+  html.is-compact .native-journey > p, html.is-compact .native-nomina > p { max-width: 620px; font-size: 17px; }
+  html.is-compact .native-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  html.is-compact .native-contact { padding-top: 65px; }
+  html.is-compact .native-contact h2 { font-size: 120px; }
+  html.is-compact .native-contact__cta { max-width: 600px; }
+  html.is-compact .native-orbit { height: 150px; }
+  html.is-compact .native-bar { padding-inline: 20px; gap: 25px; }
+}
+@media (max-width: 360px) {
+  .native-site { --native-edge: 17px; }
+  .native-header { gap: 10px; }
+  .native-brand { gap: 9px; font-size: 12px; }
+  .native-edition { font-size: 7px; }
+  .native-hero h1 { font-size: 43px; }
+  .native-hero__body { grid-template-columns: 1.4fr 1fr; }
+  .native-hero__copy > p { font-size: 12px; }
+  .native-hero__figure { margin-right: -9px; }
+  .native-hero__figure img { height: 305px; }
+  .native-hero__copy .randy-cta { gap: 20px; }
+  .native-bar { gap: 12px; }
+  .native-bar a, .native-bar button { font-size: 10px; }
+  .contact-dialog { padding: 22px; }
+  .contact-dialog__top { font-size: 8px; margin-bottom: 30px; }
+  .contact-dialog__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* 08 / Reduced motion: native flow, tanpa intro atau animasi berulang. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

@@ -1,0 +1,49 @@
+{
+  "testedAt": "2026-11-11T17:47:58.545480+00:00",
+  "browser": "Chromium / Playwright",
+  "copyRevision": "english-events-and-interface-systems",
+  "tests": [
+    {
+      "name": "desktop-1440x900-home-contact-focus-escape",
+      "passed": true
+    },
+    {
+      "name": "desktop-journey-nomina-red-footer-contact",
+      "passed": true
+    },
+    {
+      "name": "native-320x740-no-overflow-no-mesh-contact",
+      "passed": true
+    },
+    {
+      "name": "native-390x844-no-overflow-no-mesh-contact",
+      "passed": true
+    },
+    {
+      "name": "native-720x1024-no-overflow-no-mesh-contact",
+      "passed": true
+    },
+    {
+      "name": "native-844x390-no-overflow-no-mesh-contact",
+      "passed": true
+    },
+    {
+      "name": "reduced-motion-native",
+      "passed": true
+    },
+    {
+      "name": "english-native-no-javascript-fallback",
+      "passed": true
+    },
+    {
+      "name": "configured-social-cta-binding-without-external-navigation",
+      "passed": true
+    }
+  ],
+  "desktop": {
+    "javascriptErrors": [],
+    "httpErrors": [],
+    "externalRuntimeRequests": []
+  },
+  "passed": true
+}

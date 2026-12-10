@@ -1,0 +1,6 @@
+PP Supply Sans / PP Supply Mono
+
+File ini berasal dari website referensi unbelievablycrap.com.
+Sumber menyatakan font berlisensi komersial. Paket ini tidak mengalihkan lisensi.
+Sebelum publikasi, peroleh lisensi webfont yang sesuai atau ganti font di css/base.css.
+Lihat ASSET-NOTICES.md pada folder proyek.

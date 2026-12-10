@@ -1,0 +1,25 @@
+{
+  "testedAt": "2026-11-11T17:50:30.988474+00:00",
+  "copyRevision": "english-events-and-interface-systems",
+  "tests": [
+    {
+      "name": "standalone-desktop-opaque-sandbox-offline-including-loader",
+      "passed": true
+    },
+    {
+      "name": "standalone-sandbox-navigation-dialog-no-history-security-error",
+      "passed": true
+    },
+    {
+      "name": "standalone-file-offline-mobile-contact",
+      "passed": true
+    }
+  ],
+  "embeddedDependenciesVerified": 9,
+  "desktop": {
+    "javascriptErrors": [],
+    "httpRequests": [],
+    "failedRequests": []
+  },
+  "passed": true
+}

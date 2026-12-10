@@ -1,0 +1,18 @@
+{
+  "name": "randys-webfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Randy Yudesyaf / NOMINA — an editable event-focused webfolio with casual agency copy and an interest in interfaces and systems.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs --dir src --port 3000",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs --dir dist --port 4173",
+    "verify": "node scripts/verify.mjs",
+    "standalone": "node scripts/standalone.mjs",
+    "package": "node scripts/archive.mjs",
+    "rebuild": "npm run build && npm run verify && npm run standalone && npm run package"
+  }
+}
